@@ -2,8 +2,8 @@
 using namespace std;
 
 vector<vector<int>> adj;
-vector<int> color;
 vector<int> order;
+vector<int> color;
 
 bool dfs(int u){
     color[u] = 1;
@@ -22,20 +22,16 @@ bool dfs(int u){
 }
 
 int main(){
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
     int n, m;
     cin >> n >> m;
     adj.resize(n + 1);
     color.assign(n + 1, 0);
-
     for(int i = 0;i < m; i++){
-        int x, y;
-        cin >> x >> y;
-        adj[x].push_back(y);
+        int v, u;
+        cin >> v >> u;
+        adj[v].push_back(u);
     }
-
-    for(int i = 1; i <= n; i++){
+    for(int i = 1;i < n; i++){
         if(color[i] == 0){
             if(dfs(i)){
                 cout << "Impossible";
@@ -43,12 +39,10 @@ int main(){
             }
         }
     }
-
     reverse(order.begin(), order.end());
-
-    cout << "Possible" << '\n';
-    for(int i: order){
-        cout << i << " ";
+    cout << "Possible\n";
+    for(int x: order){
+        cout << x << " ";
     }
 
 
