@@ -5,6 +5,7 @@ struct Edge{
     long long c;
 };
 vector<int> p;
+
 bool cmp(const Edge& a, const Edge& b){
     return a.c < b.c;
 }
@@ -19,22 +20,20 @@ int find_set(int v){
 int main(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-
     int n, m;
     cin >> n >> m;
-    p.resize(n + 1);
-    for(int i = 1; i <= n; i++){
-        p[i] = i;
-    }
     vector<Edge> edges(m);
     for(int i = 0; i < m; i++){
         cin >> edges[i].l >> edges[i].r >> edges[i].c;
     }
-
+    p.resize(n + 1);
+    for(int i = 1; i<= n; i++){
+        p[i] = i;
+    }
     sort(edges.begin(), edges.end(), cmp);
 
     long long ans = 0;
-    for(int i = 0; i < m; i++){
+    for(int i = 0; i< m; i++){
         int cur = find_set(edges[i].l);
         while(cur < edges[i].r){
             ans += edges[i].c;
